@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-bg font-sans text-heading antialiased overflow-x-hidden; }
+  h1, h2, h3, h4 { @apply font-semibold text-heading; }
+  :focus-visible { @apply outline-none ring-2 ring-primary/50; }
+}
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-white shadow-card; }
+  .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:shadow-lift; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-primary text-white hover:bg-primary-hover; }
+  .btn-ghost { @apply btn border border-line bg-white text-heading hover:bg-bg; }
+  .btn-danger { @apply btn bg-danger text-white hover:opacity-90; }
+  .input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-heading placeholder:text-muted/70 transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20; }
+  .label { @apply mb-1.5 block text-xs font-medium text-muted; }
+}
+.page-enter { animation: pageIn .25s ease-out both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } * { transition: none !important; } }
+.doc-body h1 { font-size: 1.6em; margin: .6em 0 .4em; font-weight: 600; }
+.doc-body h2 { font-size: 1.25em; margin: .9em 0 .35em; font-weight: 600; }
+.doc-body p { margin: .5em 0; line-height: 1.7; }
+.doc-body ul { list-style: disc; padding-left: 1.4em; margin: .5em 0; }
+.doc-body ol { list-style: decimal; padding-left: 1.4em; margin: .5em 0; }
+.doc-body:focus { outline: none; }

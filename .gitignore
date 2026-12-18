@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Python virtual environments & cache
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+backend/.env
+backend/.env.local
+
+# Build outputs
+dist/
+build/
+frontend/dist/
+frontend/build/
+
+# Runtime / generated files
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/generated_files/*
+!backend/generated_files/.gitkeep
+
+# Logs & OS / IDE files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
